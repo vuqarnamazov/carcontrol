@@ -1,6 +1,6 @@
 {
-  "versionCode": 57,
-  "versionName": "7.5",
-  "url": "https://raw.githubusercontent.com/vuqarnamazov/carcontrol/main/CarControl-7.5.apk",
-  "notes": "7.5: CarControl artıq yalnız ekran paylaşımı və toxunuş edir. Avto-icazə, ADB, ZeroTier və oyanma alarmı çıxarıldı — icazələri Termux skripti (icaze.sh) verir."
+  "versionCode": 56,
+  "versionName": "7.4",
+  "url": "https://raw.githubusercontent.com/vuqarnamazov/carcontrol/main/CarControl-7.4.apk",
+  "notes": "7.4: telefon qoşulanda maşının ekranı artıq fırladılmır. Fırlanma ekran paylaşımını pozurdu: telefon «qoşuldu» yazırdı, video gəlmirdi və maşında təsdiq pəncərəsi təkrar çıxırdı."
 }

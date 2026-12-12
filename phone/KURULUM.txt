@@ -1,44 +1,11 @@
-CarControl — telefondan avtomatik berpa (Termux)
-
-BATAREYA QENAETI - MASIN SEANSI (2026-12-12)
-  Termux artiq daim islemir. Masin acilanda Bluetooth S20+-a qosulur ->
-  Samsung "Rejimy i procedury" Termux-u acir -> ~/.bashrc gozcunu (watch.sh) isledir.
-  Masin cavab veren kimi: cc.sh + icaze.sh hamisi. Sonra 30 san-da bir yoxlama.
-  Masin sonub 3 deq cavab vermese (ve ya 5 deq-de tapilmasa) gozcu baglanir,
-  Termux sessiyasi ozu qapanir, wake-lock buraxilir -> telefon yatir.
-  Termux:Boot ile daimi gozcu SONDURULUB (~/.termux/boot/start.sh silinib).
-  Gozcunu el ile dayandirmaq: Ctrl+C. Jurnal: ~/watch.log
-
-  SAMSUNG PROSEDURU (bir defe):
-    Nastroyki -> Rejimy i procedury -> Procedury -> (+)
-    Esli: Bluetooth-ustroystvo -> Podklyucheno -> masin
-    Zatem: Prilojeniya -> Otkryt prilojenie -> Termux
-
-ICAZELER + ZEROTIER (2026-12-12, CarControl 7.5-den)
-  CarControl artiq ozu icaze vermir ve ZeroTier-i idare etmir. Hamisini Termux edir:
-    sh ~/icaze.sh            -> hamisi: CarControl icazeleri, toxunus xidmeti,
-                                ZeroTier icazeleri + qosulma, ekran paylasimi, yoxlama
-    sh ~/icaze.sh zt         -> yalniz ZeroTier
-    sh ~/icaze.sh paylasim   -> yalniz ekran paylasimi penceresi ("Start now")
-    sh ~/icaze.sh yoxla      -> yalniz yoxlama
-  Jurnal: ~/icaze.log
-  ZeroTier: ACTIVATE_VPN icazesi, always-on VPN sondurulur, sebeke acari YALNIZ
-  sonukdurse basilir, 20 san gozlenilir, sonra esas ekrana qayidir.
-  MASIN AKTIV OLANDA: watch.sh masinin oyandigini (cavab vermeye basladigini) gorur ve
-  DERHAL cc.sh + icaze.sh hamisi isledir. Masin yatanda 10 san, isleyende 30 san-da yoxlayir.
-  watch.sh: paylasim yoxdursa 2 deq-de 1, ZeroTier dusubse 3 deq-de 1 ozu duzeldir.
-  cc.sh sonunda icaze.sh-ni ozu cagirir.
-
-  YENILEME (bir defe): skriptleri telefonun Download qovluguna kocur, sonra Termux-da:
-    cp /sdcard/Download/setup.sh ~/ && sh ~/setup.sh
+CarControl — telefondan avtomatik berpa (Termux + Termux:Boot)
 
 QURAŞDIRILIB (2026-12-11). Telefon söndürülüb-yandırılanda özü işə düşür.
 
 FAYLLAR (~/ qovluğunda)
   wake.sh          — TETIK: masin acilan kimi 90 saniye axtarir ve cc.sh ise dusur
   find_car.sh      — masinin hotspot IP-sini tapir, ~/car_ip faylina saxlayir
-  cc.sh            — berpa edir: am start + BOOT_COMPLETED + icaze.sh
-  icaze.sh         — butun icazeler + ZeroTier + paylasim penceresi
+  cc.sh            — berpa edir: am start + BOOT_COMPLETED + yoxlama
   watch.sh         — her 30 saniyede yoxlayir, lazim olsa cc.sh ise dusur
   start_watch.sh   — watch.sh-ni arxa planda basladir
   subnets          — yadda saxlanilan /24 siyahisi
