@@ -7,3 +7,6 @@ CarControl-6.*.apk
 CarControl-7.0.apk
 CarControl-7.1.apk
 CarControl-7.2.apk
+keystore/
+*.jks
+phone/adbkey*

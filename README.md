@@ -95,3 +95,37 @@ uyğunlaşdırmanı telefonun özü edir (ViewerActivity-də «Ekran» düyməsi
 ```
 ./build.sh 7.4 56
 ```
+
+## 7.5 — yalnız toxunuş + ekran paylaşımı
+
+CarControl maşında artıq iki iş görür: **ekranı paylaşır** (port 7000) və
+**toxunuşu ötürür** (accessibility xidməti). Qalan hər şey çıxarıldı:
+
+- Çıxarılan siniflər: `AccFix`, `AdbGrant`, `AdbKeep`, `ConsentFix`, `Gate`,
+  `Keeper`, `Zt`, `ZtGate`, `PermAsk`, `Permit`, `WakeAlarm`, `NetBoot`, `Snap`.
+  Yəni: özü icazə vermə, öz ADB-sinə qoşulma, «Start now»-a özü basma,
+  ZeroTier-i idarə etmə, oyanma alarmı, «Təsdiq et» pəncərəsi — yoxdur.
+- Manifestdən çıxarıldı: `WRITE_SECURE_SETTINGS`, `SYSTEM_ALERT_WINDOW`,
+  ZeroTier `queries`, `WakeAlarm` qəbuledicisi.
+- Yeni sadə `AutoStart` (Java): maşın açılanda / tətbiq açılanda / ekran yananda
+  HostService-i işə salır və ekran tutma yoxdursa paylaşım pəncərəsini açır
+  (5 cəhd, artan fasilə). Pəncərəni CarControl özü təsdiqləmir.
+- `HostService`: paylaşım sistem tərəfindən dayandırılsa, yenidən istəyir.
+- Toxunuş (tap, uzun basma, sürüşdürmə, düymələr, mətn) dəyişməyib.
+- Yeniləmə düyməsi (`Upd`) saxlanıldı — maşına yeni versiya yalnız onunla düşür.
+
+**İcazələr:** telefondan Termux ilə `sh ~/icaze.sh` (phone/icaze.sh):
+fon icazələri, accessibility-ni yandırma, paylaşım pəncərəsini təsdiqləmə, yoxlama.
+
+```
+./build.sh 7.5 57
+```
+`build.sh` artıq versiyasız işləmir və Windows (Git Bash) + Linux-da işləyir.
+
+## Termux: bütün icazələr + ZeroTier (phone/)
+- `icaze.sh` — CarControl icazələri, toxunuş xidməti, ZeroTier (VPN icazəsi,
+  always-on söndürmə, şəbəkə açarı — yalnız sönükdürsə), ekran paylaşımı «Start now».
+  Rejimlər: `hamisi` (default), `zt`, `paylasim`, `yoxla`. Jurnal: `~/icaze.log`.
+- `watch.sh` — 30 san-da bir: tətbiq/port → `cc.sh`; paylaşım yox → `icaze.sh paylasim`
+  (2 dəq-də 1); ZeroTier düşüb → `icaze.sh zt` (3 dəq-də 1).
+- `cc.sh` sonda `icaze.sh hamisi` çağırır. `setup.sh` bütün skriptləri köçürür və gözətçini yenidən başladır.

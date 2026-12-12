@@ -18,7 +18,6 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
-import android.provider.Settings;
 import android.util.Base64;
 import android.util.DisplayMetrics;
 import android.view.Surface;
@@ -55,6 +54,7 @@ public class HostService extends Service {
     public static volatile boolean clientConnected = false;
     public static volatile int frames = 0;
     public static volatile String info = "";
+    private static volatile boolean destroying = false;
     public static volatile String mode = "";
     public static volatile boolean serverUp;
 
@@ -128,11 +128,17 @@ public class HostService extends Service {
         public void onStop() {
             info = "Paylasim dayandirildi";
             captureReady = false;
+            // 7.5: paylaşım sistem tərəfindən dayandırılsa, yenidən istə
+            // (məhdud cəhd; təsdiqi istifadəçi və ya Termux edir).
+            if (!destroying) {
+                AutoStart.kick(HostService.this, "paylaşım dayandı");
+            }
         }
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        destroying = false;
         if (Build.VERSION.SDK_INT >= 29) {
             startForeground(1, buildNotification(), 32);
         } else {
@@ -150,8 +156,6 @@ public class HostService extends Service {
         if (serverSocket == null) {
             startServer();
         }
-        // İcazə avtomatik alınmasa — qısa məlumat və «Təsdiq et» düyməsi.
-        PermAsk.start(this);
         if (intent != null && intent.getParcelableExtra("data") != null) {
             try {
                 releaseCapture();
@@ -815,6 +819,7 @@ public class HostService extends Service {
 
     @Override
     public void onDestroy() {
+        destroying = true;
         running = false;
         serverUp = false;
         clientConnected = false;

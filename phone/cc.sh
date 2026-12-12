@@ -28,7 +28,7 @@ timeout 10 $ADB -s "$CAR" shell am start -n $PKG/.CaptureActivity >/dev/null 2>&
 timeout 10 $ADB -s "$CAR" shell am start -n $PKG/.MainActivity >/dev/null 2>&1
 sleep 6
 
-echo "4) Alarm yeniden qurulur..."
+echo "4) Yeniden qurma..."
 timeout 8 $ADB -s "$CAR" shell am broadcast -a android.intent.action.BOOT_COMPLETED \
   -n $PKG/.BootReceiver >/dev/null 2>&1
 sleep 4
@@ -43,7 +43,10 @@ if [ "$P" = "0" ] || [ -z "$P" ]; then
 fi
 
 S=$(timeout 8 $ADB -s "$CAR" shell "dumpsys package $PKG | grep -o 'stopped=[a-z]*'" 2>/dev/null | tr -d '\r')
-A=$(timeout 8 $ADB -s "$CAR" shell "dumpsys alarm | grep -c 'carcontrol/.WakeAlarm'" 2>/dev/null | tr -d '\r')
+M=$(timeout 8 $ADB -s "$CAR" shell "dumpsys media_projection | grep -c $PKG" 2>/dev/null | tr -d '\r')
 echo "   $S"
 [ -z "$P" ] || [ "$P" = "0" ] && echo "   [XETA] Port 7000 bagli" || echo "   [OK] Port 7000 aciq"
-[ "$A" = "0" ] && echo "   [XETA] Alarm yoxdur" || echo "   [OK] Alarm var"
+[ -z "$M" ] || [ "$M" = "0" ] && echo "   [!] Paylasim yoxdur -> sh ~/icaze.sh" || echo "   [OK] Paylasim var"
+
+echo "6) Icazeler + ZeroTier + paylasim..."
+sh "$HOME/icaze.sh" hamisi "$IP"
