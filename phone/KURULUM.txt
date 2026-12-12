@@ -1,0 +1,78 @@
+CarControl — telefondan avtomatik berpa (Termux + Termux:Boot)
+
+QURAŞDIRILIB (2026-12-11). Telefon söndürülüb-yandırılanda özü işə düşür.
+
+FAYLLAR (~/ qovluğunda)
+  wake.sh          — TETIK: masin acilan kimi 90 saniye axtarir ve cc.sh ise dusur
+  find_car.sh      — masinin hotspot IP-sini tapir, ~/car_ip faylina saxlayir
+  cc.sh            — berpa edir: am start + BOOT_COMPLETED + yoxlama
+  watch.sh         — her 30 saniyede yoxlayir, lazim olsa cc.sh ise dusur
+  start_watch.sh   — watch.sh-ni arxa planda basladir
+  subnets          — yadda saxlanilan /24 siyahisi
+  watch.log        — is jurnali
+
+TERMUX:BOOT
+  ~/.termux/boot/start.sh  -> start_watch.sh kopyasidir
+  ~/.termux/termux.properties icinde: allow-external-apps=true
+
+TETIK (2026-12-12)
+  1-ci telefondan 2-yə girəndə Termux senarisi maşını Bluetooth ilə açır.
+  Həmin senariyə BİR sətir əlavə et:
+      bash ~/wake.sh &
+  wake.sh 90 saniyə maşını axtarır. adb cavab verəndə cc.sh işə düşür.
+  Nəticə: ~/wake.log
+  watch.sh artıq ehtiyatdır (tetik işləmədikdə).
+
+AXTARIŞ SIRASI (yeni, sürətli)
+  0 ipucu -> 1 keş (car_ip) -> 2 ARP (ip neigh, /proc/net/arp)
+  -> 3 yerli /24 paralel (~3 s) -> 4 yadda saxlanılan /24 -> 5 bigscan (5 dəq-də bir)
+  Köhnə ardıcıl skan 200 saniyə çəkirdi, indi ~3 saniyə.
+
+VACİB
+  - Hotspot-un "avtomatik söndürmə" funksiyası bağlı olmalıdır.
+  - Bütün adb əmrlərində timeout var: yuxudakı maşın skripti dondurmur.
+
+YOXLANILIB
+  - Telefon rebootundan sonra watch.sh özü başladı (PID ile göründü).
+  - force-stop-dan sonra 10 saniye içinde berpa olundu.
+
+IP AXTARIŞI — TAM AVTOMATIK (heç bir IP bərk yazılmayıb)
+  find_car.sh sıra ile yoxlayır:
+    1. Ipucu (varsa)
+    2. ~/car_ip — sonuncu işləyən IP
+    3. ~/subnets — yadda saxlanılan /24-lərin hər birində .2-.254 skanı (port 5555)
+    4. bigscan.sh — nmap ilə bütün 10.0.0.0/8 üzrə .30 və .31 son oktetləri
+  Uğurlu IP dərhal ~/car_ip-yə, subnet isə ~/subnets-ə yazılır.
+  Ipucu vermek HEÇ VAXT lazim deyil.
+
+BIGSCAN QAYDALARI
+  - Yalnız 3-cü addım uğursuz olanda işə düşür.
+  - 10 deqiqədən tez-tekrar işləmir (~/.last_bigscan faylı).
+  - Vaxt: ~2 deqiqə (bir oktet), ~4-5 deqiqə (iki oktet).
+  - Telefon mobil interneti ile ~65 min kiçik paket gedir (bir defe).
+  - Netice: tamamilə yeni subnet olsa belə, bərpa avtomatik baş verir.
+
+YOXLANILIB (2026-12-11)
+  - ~/subnets süni olaraq yanlış subnetə (10.11.11) qoyuldu, keş silindi.
+  - force-stop 00:33:12 -> berpa 00:39:49 (bigscan ile, ipucusuz).
+  - Keş olduqda: force-stop 00:40:02 -> berpa 00:40:33 (31 saniyə).
+
+ƏL İLƏ LAZIM OLAN YALNIZ BU HALDA
+  Telefon reboot olub, hotspot subneti tamamilə yeni olsa.
+
+VIDEOLAR (2026-12-12) — masindan telefona
+  ~/videos.sh — masindaki video qovluqlarini telefona kocurur.
+    sh ~/videos.sh           -> menyu (URGENCY, CYCLE ve s.)
+    sh ~/videos.sh URGENCY   -> birbasa
+    sh ~/videos.sh hamisi    -> butun DVR qovluqlari
+  Qovluq: /sdcard/Masin_Videolar/<AD>/   Jurnal: ~/videos.log
+  Her fayl evvel .part kimi yazilir, olcusu cihazdaki olcu ile tutusanda adlanir.
+  Yarimciq qalan fayl novbeti defe yeniden cekilir, hazir fayllar atlanir.
+  Yer az olsa proqram dayanir ve hansi fayl ucun yer lazim oldugunu yazir.
+
+  QURASDIRMA (bir defe)
+    1) videos.sh faylini telefona kocur: /sdcard/Download/videos.sh
+    2) Termux:
+         cp /sdcard/Download/videos.sh ~/videos.sh
+         chmod +x ~/videos.sh
+    3) hazir:  sh ~/videos.sh
