@@ -76,3 +76,30 @@ VIDEOLAR (2026-12-12) — masindan telefona
          cp /sdcard/Download/videos.sh ~/videos.sh
          chmod +x ~/videos.sh
     3) hazir:  sh ~/videos.sh
+
+TERMUX ACILANDA OZÜ MASINA EMR VERSİN (2026-12-12, 7.4)
+  Yeni fayllar:
+    acilis.sh  — Termux acilan kimi: masini tapir, adb qosulur, icazələri verir,
+                 proqrami acir. Jurnal: ~/acilis.log
+    icaze.sh   — masindaki butun icazələri verir (7.4 ucun).
+                 WRITE_SECURE_SETTINGS, SYSTEM_ALERT_WINDOW, REQUEST_INSTALL_PACKAGES,
+                 RUN_IN_BACKGROUND, RUN_ANY_IN_BACKGROUND, START_FOREGROUND,
+                 doze whitelist, standby active, accessibility xidməti.
+  QURASDIRMA (telefonda, bir defe):
+    cp /sdcard/Download/icaze.sh ~/icaze.sh
+    cp /sdcard/Download/acilis.sh ~/acilis.sh
+    chmod +x ~/icaze.sh ~/acilis.sh
+    cat >> ~/.bashrc << 'EOF'
+    # >>> carcontrol >>>
+    if [ -f "$HOME/acilis.sh" ]; then
+      ( sh "$HOME/acilis.sh" >>"$HOME/acilis.log" 2>&1 & )
+    fi
+    # <<< carcontrol <<<
+    EOF
+  Yoxlama:
+    sh ~/icaze.sh          -> sonda "HAZIR" ve icazə siyahisi
+    bash -ic true          -> ~/acilis.log faylina bax
+  Qaydalar:
+    - 60 saniye icinde ikinci defe islemir (cox shell acilanda).
+    - Masin yuxudadirsa xeta yazib cixir, Termux donmur (her adb-da timeout var).
+    - cc.sh artiq monkey ile acir; 7.4-de CaptureActivity/BootReceiver yoxdur.
