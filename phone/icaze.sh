@@ -23,24 +23,36 @@ fi
 A="adb -s $CAR"
 echo "Masin: $IP"
 
-# 1) Adi (dangerous) icazələr
-timeout 10 $A shell pm grant $PKG android.permission.WRITE_SECURE_SETTINGS 2>/dev/null
+# Bir emri isledir, neticesini yazir.
+step() {
+  NAME="$1"; shift
+  OUT=$("$@" 2>&1)
+  if [ $? -eq 0 ]; then
+    echo "[OK]   $NAME ${OUT:+-> $OUT}"
+    return 0
+  fi
+  echo "[XETA] $NAME ${OUT:+-> $OUT}"
+  return 1
+}
 
-# 2) Xususi icazələr
+# 1) Adi icazə
+step "WRITE_SECURE_SETTINGS" timeout 10 $A shell pm grant $PKG android.permission.WRITE_SECURE_SETTINGS
+
+# 2) Xususi icazələr (appops)
 for OP in SYSTEM_ALERT_WINDOW REQUEST_INSTALL_PACKAGES RUN_IN_BACKGROUND \
           RUN_ANY_IN_BACKGROUND START_FOREGROUND; do
-  timeout 10 $A shell cmd appops set $PKG $OP allow >/dev/null 2>&1
+  step "$OP" timeout 10 $A shell cmd appops set $PKG $OP allow
 done
 
 # 3) Yuxuda saxlamama
-timeout 10 $A shell cmd deviceidle whitelist +$PKG >/dev/null 2>&1
-timeout 10 $A shell am set-standby-bucket $PKG active >/dev/null 2>&1
+step "doze whitelist" timeout 10 $A shell cmd deviceidle whitelist +$PKG
+step "standby bucket" timeout 10 $A shell am set-standby-bucket $PKG active
 
 # 4) Ekrana toxunma icazəsi (accessibility). Kohnə səs xidməti saxlanilir.
 OLD="com.incall.apps.speechassistant/.accessbility.SksAccessService"
-timeout 10 $A shell settings put secure enabled_accessibility_services \
-  "$OLD:$PKG/$PKG.CarAccessibilityService" >/dev/null 2>&1
-timeout 10 $A shell settings put secure accessibility_enabled 1 >/dev/null 2>&1
+step "accessibility services" timeout 10 $A shell settings put secure \
+  enabled_accessibility_services "$OLD:$PKG/$PKG.CarAccessibilityService"
+step "accessibility enabled" timeout 10 $A shell settings put secure accessibility_enabled 1
 
 # 5) Yoxlama
 echo "--- yoxlama ---"

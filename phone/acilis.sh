@@ -18,12 +18,22 @@ echo $$ > "$LOCK"
 
 echo "=== $(date) ===" >> "$LOG"
 
+# Masini tap: evvelce son isleyen IP, sonra axtaris
 IP=$(cat "$H/car_ip" 2>/dev/null)
-if [ -z "$IP" ] || ! timeout 3 sh -c "echo > /dev/tcp/$IP/5555" 2>/dev/null; then
+CONNECTED=""
+if [ -n "$IP" ]; then
+  timeout 6 adb connect "$IP:5555" >/dev/null 2>&1
+  timeout 5 adb -s "$IP:5555" shell true >/dev/null 2>&1 && CONNECTED=1
+fi
+if [ -z "$CONNECTED" ]; then
   IP=$(timeout 25 sh "$H/find_car.sh" 2>/dev/null | tail -1)
+  if [ -n "$IP" ]; then
+    timeout 6 adb connect "$IP:5555" >/dev/null 2>&1
+    timeout 5 adb -s "$IP:5555" shell true >/dev/null 2>&1 && CONNECTED=1
+  fi
 fi
 
-if [ -z "$IP" ]; then
+if [ -z "$CONNECTED" ]; then
   echo "masin tapilmadi" >> "$LOG"
   rm -f "$LOCK"
   exit 0

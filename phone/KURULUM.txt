@@ -103,3 +103,10 @@ TERMUX ACILANDA OZÜ MASINA EMR VERSİN (2026-12-12, 7.4)
     - 60 saniye icinde ikinci defe islemir (cox shell acilanda).
     - Masin yuxudadirsa xeta yazib cixir, Termux donmur (her adb-da timeout var).
     - cc.sh artiq monkey ile acir; 7.4-de CaptureActivity/BootReceiver yoxdur.
+
+YOXLAMA (2026-12-12, USB ile)
+  icaze.sh-in butun emrleri masinda ayrica yoxlanildi: 10 emr de rc=0.
+  Skript indi her emrin neticesini yazir: [OK] ad -> cavab, xeta olsa [XETA].
+  acilis.sh-de /dev/tcp yoxlamasi cixarildi (Termux sh bunu bilmir);
+  indi adb connect + "adb shell true" ile yoxlanilir.
+  cc.sh test edildi: masin tapildi, qosuldu, proqram acildi, port 7000 aciq.
