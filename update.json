@@ -1,6 +1,6 @@
 {
-  "versionCode": 55,
-  "versionName": "7.3",
-  "url": "https://raw.githubusercontent.com/vuqarnamazov/carcontrol/main/CarControl-7.3.apk",
-  "notes": "Cihaz rejimi: ekran qoşulan tərəfin istiqamətinə uyğunlaşır. Telefon keçid zolağı təkrar pəncərə açmır. Yenilənmə tək düymə ilə quraşdırılır. Yuxuda məcburi oyanma yoxdur."
+  "versionCode": 56,
+  "versionName": "7.4",
+  "url": "https://raw.githubusercontent.com/vuqarnamazov/carcontrol/main/CarControl-7.4.apk",
+  "notes": "7.4: telefon qoşulanda maşının ekranı artıq fırladılmır. Fırlanma ekran paylaşımını pozurdu: telefon «qoşuldu» yazırdı, video gəlmirdi və maşında təsdiq pəncərəsi təkrar çıxırdı."
 }

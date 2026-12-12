@@ -81,3 +81,17 @@ Cihaz rejimi (C):
 ```
 ./build.sh 7.3 55
 ```
+
+## 7.4 — qoşulma kəsintisi düzəldildi
+
+7.3-də telefon qoşulan kimi `HostService` maşının ekranını telefonun istiqamətinə
+çevirirdi. Bu fırlanma maşında `MediaProjection`-u pozurdu: telefon «qoşuldu»
+yazırdı, video gəlmirdi, maşın ekranında isə təsdiq pəncərəsi təkrar-təkrar çıxırdı.
+
+İndi `fitOrientation()` tam silinib — ekran fırladılmır, `WRITE_SECURE_SETTINGS`
+ilə heç nə dəyişdirilmir. Qoşulan tərəfin ölçüsü yenə oxunur (`clientW/clientH`),
+uyğunlaşdırmanı telefonun özü edir (ViewerActivity-də «Ekran» düyməsi / avto-sığış).
+
+```
+./build.sh 7.4 56
+```

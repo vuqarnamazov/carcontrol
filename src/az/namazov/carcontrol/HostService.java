@@ -532,61 +532,17 @@ public class HostService extends Service {
     }
 
     /**
-     * CİHAZ rejimi: qoşulan tərəfin ekranı enli (maşın) və ya uzundursa
-     * (S20+ / Redmi Note 13), bu ekran da ona uyğun çevrilir.
-     * Fırlatmaq üçün WRITE_SECURE_SETTINGS istifadə olunur; icazə yoxsa
-     * heç nə dəyişmir və axın əvvəlki kimi davam edir.
+     * 7.4: ekran artıq fırladılmır.
+     *
+     * 7.3-də telefon qoşulanda ekranı onun istiqamətinə çevirirdik. Maşında
+     * bu fırlanma MediaProjection-u pozurdu: telefon «qoşuldu» yazırdı, video
+     * gəlmirdi və maşın ekranında təsdiq pəncərəsi təkrar-təkrar çıxırdı.
+     * İndi yalnız qoşulan tərəfin ölçüsü yadda saxlanılır; uyğunlaşdırmanı
+     * telefonun özü edir (ViewerActivity-də «Ekran» düyməsi / avto-sığış).
      */
-    private void fitOrientation() {
-        int cw = clientW;
-        int ch = clientH;
-        if (cw <= 0 || ch <= 0) {
-            return;
-        }
-        boolean wantLandscape = cw > ch;
-        measure();
-        if ((fullW > fullH) == wantLandscape) {
-            return;
-        }
-        try {
-            Settings.System.putInt(getContentResolver(), Settings.System.ACCELEROMETER_ROTATION, 0);
-            Settings.System.putInt(getContentResolver(), Settings.System.USER_ROTATION, wantLandscape ? 1 : 0);
-            info = wantLandscape ? "Ekran eninə uyğunlaşdırılır" : "Ekran uzununa uyğunlaşdırılır";
-        } catch (Exception e) {
-            info = "Ekran çevrilmədi (icazə yoxdur)";
-            return;
-        }
-        for (int i = 0; i < 15; i++) {
-            try {
-                Thread.sleep(120L);
-            } catch (InterruptedException e) {
-                break;
-            }
-            measure();
-            if ((fullW > fullH) == wantLandscape) {
-                break;
-            }
-        }
-        // Kadr oxuyucusu köhnə ölçüdə qalmasın.
-        try {
-            VirtualDisplay vd = virtualDisplay;
-            if (vd != null) {
-                ImageReader old = imageReader;
-                ImageReader ir = ImageReader.newInstance(fullW, fullH, 1, 3);
-                vd.setSurface(ir.getSurface());
-                vd.resize(fullW, fullH, dpi);
-                imageReader = ir;
-                if (old != null) {
-                    old.close();
-                }
-            }
-        } catch (Exception ignored) {
-        }
-    }
 
     private boolean streamH264() throws Exception {
-        // Əvvəlcə ekran qoşulan tərəfin istiqamətinə uyğunlaşdırılır.
-        fitOrientation();
+        // 7.4: ekran fırladılmır (fırlanma MediaProjection-u pozurdu).
         VirtualDisplay vd = virtualDisplay;
         if (vd == null || !captureReady) {
             synchronized (OUT_LOCK) {
@@ -739,7 +695,6 @@ public class HostService extends Service {
     }
 
     private void streamJpeg() throws Exception {
-        fitOrientation();
         mode = "JPEG";
         synchronized (this) {
             if (virtualDisplay != null && imageReader != null) {
