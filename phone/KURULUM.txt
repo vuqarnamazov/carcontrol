@@ -1,4 +1,18 @@
-CarControl — telefondan avtomatik berpa (Termux + Termux:Boot)
+CarControl — telefondan avtomatik berpa (Termux)
+
+BATAREYA QENAETI - MASIN SEANSI (2026-12-12)
+  Termux artiq daim islemir. Masin acilanda Bluetooth S20+-a qosulur ->
+  Samsung "Rejimy i procedury" Termux-u acir -> ~/.bashrc gozcunu (watch.sh) isledir.
+  Masin cavab veren kimi: cc.sh + icaze.sh hamisi. Sonra 30 san-da bir yoxlama.
+  Masin sonub 3 deq cavab vermese (ve ya 5 deq-de tapilmasa) gozcu baglanir,
+  Termux sessiyasi ozu qapanir, wake-lock buraxilir -> telefon yatir.
+  Termux:Boot ile daimi gozcu SONDURULUB (~/.termux/boot/start.sh silinib).
+  Gozcunu el ile dayandirmaq: Ctrl+C. Jurnal: ~/watch.log
+
+  SAMSUNG PROSEDURU (bir defe):
+    Nastroyki -> Rejimy i procedury -> Procedury -> (+)
+    Esli: Bluetooth-ustroystvo -> Podklyucheno -> masin
+    Zatem: Prilojeniya -> Otkryt prilojenie -> Termux
 
 ICAZELER + ZEROTIER (2026-12-12, CarControl 7.5-den)
   CarControl artiq ozu icaze vermir ve ZeroTier-i idare etmir. Hamisini Termux edir:
