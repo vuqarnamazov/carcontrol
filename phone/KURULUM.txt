@@ -110,3 +110,9 @@ YOXLAMA (2026-12-12, USB ile)
   acilis.sh-de /dev/tcp yoxlamasi cixarildi (Termux sh bunu bilmir);
   indi adb connect + "adb shell true" ile yoxlanilir.
   cc.sh test edildi: masin tapildi, qosuldu, proqram acildi, port 7000 aciq.
+
+60 SANIYE QAYDASI (duzelis, 2026-12-12)
+  Vaxt (~/.acilis_time) yalniz masina qosulandan SONRA yazilir.
+  Masin yuxudadirsa xeta yazilir, vaxt yazilmir -> novbeti Termux acilisinda
+  skript derhal yeniden cehd edir, 60 saniye bosuna gozlemir.
+  Yoxlanildi: yuxuda halda 2 defe ardicil isledildi, ikisi de ise dusdu.

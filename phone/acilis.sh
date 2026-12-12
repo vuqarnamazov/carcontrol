@@ -6,11 +6,12 @@ H=$HOME
 LOG=$H/acilis.log
 LOCK=$H/.acilis_lock
 
-# 60 saniye icinde isleyibse, tekrar islemir (cox shell acilanda lazim deyil)
+# 60 saniye icinde UĞURLA isleyibse, tekrar islemir (cox shell acilanda lazim deyil).
+# Vaxt yalniz masina qosulandan sonra yazilir: masin yuxudadirsa novbeti cehd
+# derhal edilir, 60 saniye bosuna gozlenilmir.
 NOW=$(date +%s)
 LAST=$(cat "$H/.acilis_time" 2>/dev/null || echo 0)
 [ $((NOW - LAST)) -lt 60 ] && exit 0
-echo "$NOW" > "$H/.acilis_time"
 
 # iki nusre birden islemesin
 if [ -f "$LOCK" ] && kill -0 "$(cat "$LOCK")" 2>/dev/null; then exit 0; fi
@@ -39,6 +40,7 @@ if [ -z "$CONNECTED" ]; then
   exit 0
 fi
 echo "masin: $IP" >> "$LOG"
+date +%s > "$H/.acilis_time"
 
 sh "$H/icaze.sh" "$IP" >> "$LOG" 2>&1
 sh "$H/cc.sh" "$IP" >> "$LOG" 2>&1
